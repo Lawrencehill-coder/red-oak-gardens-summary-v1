@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Red Oak Gardens — Financial Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --navy: #14213D;
+    --navy-deep: #0B1526;
+    --slate: #3F4A5C;
+    --line: #D9DEE4;
+    --paper: #FAFAF8;
+    --gold: #A9852F;
+    --gold-light: #C9A961;
+    --green: #2F6844;
+    --red: #8C3A2B;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin: 0;
+    background: #E9E7E1;
+    font-family: 'Inter', sans-serif;
+    color: var(--navy-deep);
+    display: flex;
+    justify-content: center;
+    padding: 28px 12px;
+  }
+
+  .sheet{
+    width: 100%;
+    max-width: 900px;
+    background: var(--paper);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 12px 40px rgba(20,33,61,0.12);
+    border-top: 6px solid var(--navy);
+  }
+
+  /* Header */
+  .head{
+    padding: 34px 44px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .head .eyebrow{
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .head h1{
+    font-family: 'Source Serif 4', serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--navy-deep);
+    letter-spacing: -0.01em;
+  }
+  .head .sub{
+    font-size: 13px;
+    color: var(--slate);
+    margin-top: 6px;
+  }
+  .head .asof{
+    text-align: right;
+    font-size: 12px;
+    color: var(--slate);
+  }
+  .head .asof strong{
+    display:block;
+    font-size: 14px;
+    color: var(--navy-deep);
+  }
+
+  .body{ padding: 8px 44px 30px; }
+
+  /* Snapshot strip */
+  .snapshot{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    margin: 22px 0 32px;
+    border: 1px solid var(--line);
+  }
+  .snap-cell{
+    background: var(--paper);
+    padding: 16px 18px;
+  }
+  .snap-cell .label{
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    margin-bottom: 6px;
+  }
+  .snap-cell .value{
+    font-family: 'Source Serif 4', serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--navy-deep);
+  }
+  .snap-cell .value.red{ color: var(--red); }
+  .snap-cell .value.green{ color: var(--green); }
+
+  /* Section */
+  .section{ margin-bottom: 26px; }
+  .section-title{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .section-title .num{
+    font-family: 'Source Serif 4', serif;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .section-title h2{
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--navy-deep);
+  }
+  .section-title .rule{
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-left: 4px;
+  }
+
+  table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.financing td, table.financing th{
+    padding: 8px 4px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  table.financing th{
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--slate);
+    font-weight: 600;
+    padding-bottom: 8px;
+  }
+  table.financing td.amt, table.financing th.amt{
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--navy-deep);
+  }
+  table.financing tr.total td{
+    border-bottom: none;
+    border-top: 2px solid var(--navy);
+    font-weight: 700;
+    padding-top: 10px;
+  }
+  table.financing tr.flag td{
+    color: var(--red);
+  }
+
+  .two-col{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .mini-table td{
+    padding: 6px 4px;
+    font-size: 12.5px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .mini-table td.amt{
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .mini-table tr.total td{
+    border-bottom: none;
+    border-top: 1.5px solid var(--navy);
+    font-weight: 700;
+    padding-top: 8px;
+  }
+
+  .econ-row{
+    display: flex;
+    gap: 18px;
+    margin-top: 4px;
+  }
+  .econ-card{
+    flex: 1;
+    background: var(--paper);
+    color: var(--navy-deep);
+    padding: 16px 18px;
+    border: 1px solid var(--navy);
+    border-top: 3px solid var(--navy);
+  }
+  .econ-card .label{
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    margin-bottom: 6px;
+  }
+  .econ-card .value{
+    font-family: 'Source Serif 4', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--navy-deep);
+  }
+  .econ-card.accent{
+    border-top: 3px solid var(--gold);
+  }
+  .econ-card.accent .value{
+    color: var(--gold);
+  }
+
+  .note{
+    font-size: 11.5px;
+    color: var(--slate);
+    background: #F1EFE9;
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    margin-top: 6px;
+  }
+
+  .footer{
+    padding: 16px 44px 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--slate);
+  }
+  .footer .conf{
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .print-bar{
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .print-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper);
+    color: var(--navy-deep);
+    border: 1.5px solid var(--navy);
+    padding: 10px 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(20,33,61,0.12);
+  }
+  .print-btn:hover{ background: #F1EFE9; }
+  .print-btn svg{ width: 14px; height: 14px; }
+
+  @page{
+    size: letter;
+    margin: 0.35in;
+  }
+
+  @media print{
+    body{ background: white; padding: 0; display: block; }
+    .print-bar{ display: none; }
+    .sheet{
+      box-shadow: none;
+      border-top: 4px solid var(--navy);
+      max-width: 100%;
+    }
+    .head{ padding: 0 0 10px; margin-bottom: 2px; }
+    .head h1{ font-size: 22px; }
+    .head .sub{ font-size: 11px; }
+    .head .eyebrow{ font-size: 10px; margin-bottom: 3px; }
+    .body{ padding: 4px 0 0; }
+    .snapshot{ margin: 10px 0 14px; }
+    .snap-cell{ padding: 8px 10px; }
+    .snap-cell .label{ font-size: 9.5px; margin-bottom: 3px; }
+    .snap-cell .value{ font-size: 16px; }
+    .section{ margin-bottom: 9px; page-break-inside: avoid; }
+    .section-title{ margin-bottom: 4px; }
+    .section-title h2{ font-size: 13px; }
+    table{ font-size: 10.5px; }
+    table.financing td, table.financing th{ padding: 3.5px 4px; }
+    table.financing th{ padding-bottom: 4px; }
+    table.financing tr.total td{ padding-top: 5px; }
+    .mini-table td{ padding: 2.5px 4px; font-size: 10.5px; }
+    .mini-table tr.total td{ padding-top: 4px; }
+    .note{ font-size: 9.5px; padding: 5px 9px; margin-top: 3px; line-height: 1.35; }
+    .econ-row{ margin-top: 2px; }
+    .econ-card{ padding: 8px 12px; }
+    .econ-card .label{ font-size: 9.5px; margin-bottom: 3px; }
+    .econ-card .value{ font-size: 17px; }
+    .footer{ padding: 6px 0 0; font-size: 9.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-bar">
+  <button class="print-btn" onclick="window.print()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print / Save PDF
+  </button>
+</div>
+
+<div class="sheet">
+
+  <div class="head">
+    <div>
+      <div class="eyebrow">Pedison USA Corporation · Structured Finance &amp; Capital Solutions</div>
+      <h1>Red Oak Gardens</h1>
+      <div class="sub">Financial Summary — Development Overview</div>
+    </div>
+    <div class="asof">
+      As of<strong>July 20, 2026</strong>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="snapshot">
+      <div class="snap-cell">
+        <div class="label">Bank Debt (PlainsCapital)</div>
+        <div class="value">$1,643,500</div>
+      </div>
+      <div class="snap-cell">
+        <div class="label">Private Capital (D. Basu)</div>
+        <div class="value">$2,500,000</div>
+      </div>
+      <div class="snap-cell">
+        <div class="label">Owner Equity (Brown)</div>
+        <div class="value">$950,000</div>
+      </div>
+      <div class="snap-cell">
+        <div class="label">17-Mo. Carrying Costs</div>
+        <div class="value red">$1,004,236</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="num">01</span>
+        <h2>Current Financing</h2>
+        <span class="rule"></span>
+      </div>
+      <table class="financing">
+        <tr>
+          <th>Lender / Investor</th>
+          <th>Description</th>
+          <th class="amt">Balance</th>
+        </tr>
+        <tr>
+          <td>PlainsCapital Bank</td>
+          <td>Infrastructure Loan Payoff</td>
+          <td class="amt">$581,500</td>
+        </tr>
+        <tr>
+          <td>PlainsCapital Bank</td>
+          <td>122 Yvonne St., Red Oak, TX 75154</td>
+          <td class="amt">$340,000</td>
+        </tr>
+        <tr>
+          <td>PlainsCapital Bank</td>
+          <td>117 Yvonne St., Red Oak, TX 75154</td>
+          <td class="amt">$387,000</td>
+        </tr>
+        <tr>
+          <td>PlainsCapital Bank</td>
+          <td>130 Yvonne St., Red Oak, TX 75154</td>
+          <td class="amt">$335,000</td>
+        </tr>
+        <tr>
+          <td>Dhiman Basu</td>
+          <td>Capital Investment</td>
+          <td class="amt">$2,500,000</td>
+        </tr>
+        <tr>
+          <td>Robert &amp; Gina Brown</td>
+          <td>Owner Equity Investment</td>
+          <td class="amt">$950,000</td>
+        </tr>
+      </table>
+      <div class="note">Pending: official PlainsCapital payoff statements requested to verify balances above prior to inclusion in investor documentation.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="num">02</span>
+        <h2>Total Payoff Due Today</h2>
+        <span class="rule"></span>
+      </div>
+      <table class="financing">
+        <tr>
+          <th>Lender / Obligation</th>
+          <th>Description</th>
+          <th class="amt">Balance</th>
+        </tr>
+        <tr>
+          <td>PlainsCapital Bank</td>
+          <td>Infrastructure Loan Payoff</td>
+          <td class="amt">$581,500</td>
+        </tr>
+        <tr>
+          <td>PlainsCapital Bank</td>
+          <td>122 Yvonne St., Red Oak, TX 75154</td>
+          <td class="amt">$340,000</td>
+        </tr>
+        <tr>
+          <td>PlainsCapital Bank</td>
+          <td>117 Yvonne St., Red Oak, TX 75154</td>
+          <td class="amt">$387,000</td>
+        </tr>
+        <tr>
+          <td>PlainsCapital Bank</td>
+          <td>130 Yvonne St., Red Oak, TX 75154</td>
+          <td class="amt">$335,000</td>
+        </tr>
+        <tr>
+          <td>Dhiman Basu</td>
+          <td>Capital / Lender Balance</td>
+          <td class="amt">$2,500,000</td>
+        </tr>
+        <tr class="flag">
+          <td>Credit Card Debt</td>
+          <td>Outstanding balance (project-related)</td>
+          <td class="amt">$100,000</td>
+        </tr>
+        <tr class="total">
+          <td colspan="2">Total Due Today (All Debts &amp; Liens)</td>
+          <td class="amt">$4,243,500</td>
+        </tr>
+      </table>
+      <div class="note">Excludes Robert &amp; Gina Brown's $950,000 owner equity investment, treated here as sponsor capital rather than a third-party lien. Figures pending verification against official PlainsCapital payoff statements.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="num">03</span>
+        <h2>Projected Costs — 17-Month Window (Through Dec 31, 2027)</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="two-col">
+        <table class="mini-table">
+          <tr><td>Property Taxes</td><td class="amt">$45,000</td></tr>
+          <tr><td>Insurance</td><td class="amt">$11,000</td></tr>
+          <tr><td>Interest Expense</td><td class="amt">$187,000</td></tr>
+          <tr class="total"><td>Taxes, Insurance &amp; Interest</td><td class="amt">$243,000</td></tr>
+        </table>
+        <table class="mini-table">
+          <tr><td>Payroll</td><td class="amt">$245,000</td></tr>
+          <tr><td>Permits</td><td class="amt">$272,000</td></tr>
+          <tr><td>Fuel &amp; Equipment Rental</td><td class="amt">$68,000</td></tr>
+          <tr><td>Credit Card Debt</td><td class="amt">$100,000</td></tr>
+          <tr><td>Office Rent</td><td class="amt">$38,811</td></tr>
+          <tr><td>Other Operating (HOA, Utilities, Storage)</td><td class="amt">$37,425</td></tr>
+          <tr class="total"><td>Operating &amp; Carrying Costs</td><td class="amt">$761,236</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span class="num">04</span>
+        <h2>Construction Economics — Per Home</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="econ-row">
+        <div class="econ-card">
+          <div class="label">Avg. Hard Construction Cost</div>
+          <div class="value">$250,000</div>
+        </div>
+        <div class="econ-card accent">
+          <div class="label">Avg. Gross Sales Price</div>
+          <div class="value">$625,000</div>
+        </div>
+      </div>
+      <div class="note">Construction cost reflects hard costs only; excludes land, financing, infrastructure, permits, interest, insurance, and overhead.</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span>Prepared by Lawrence Hill, Pedison USA Corporation — internal planning use</span>
+    <span class="conf">v1.3 · 2026-07-20 15:20 CT · LH</span>
+  </div>
+
+</div>
+
+</body>
+</html>
